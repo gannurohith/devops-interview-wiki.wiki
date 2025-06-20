@@ -1,5 +1,111 @@
 
 
+## 📁 06 - IAM (Identity and Access Management) (Basic to Intermediate Q\&A)
+
+1. **What is IAM in AWS?**
+   Identity and Access Management allows you to manage users, groups, roles, and policies to securely control access to AWS resources.
+
+2. **What are IAM users?**
+   Individual accounts with credentials (username/password and access keys) to access AWS resources.
+
+3. **What are IAM groups?**
+   A collection of users with the same permissions via policies attached to the group.
+
+4. **What are IAM roles?**
+   Roles provide temporary credentials to entities like EC2, Lambda, or federated users.
+
+5. **What is the difference between an IAM user and a role?**
+
+   * User: Long-term credentials.
+   * Role: Temporary, assume-able credentials.
+
+6. **What are IAM policies?**
+   JSON documents that define permissions (Allow/Deny) for actions on AWS resources.
+
+7. **How are IAM policies attached?**
+   To users, groups, or roles.
+
+8. **What is the difference between managed and inline policies?**
+
+   * Managed: Reusable, AWS or customer-managed.
+   * Inline: One-to-one attached directly to a single user/group/role.
+
+9. **What are AWS managed policies?**
+   Predefined policies created and maintained by AWS (e.g., `AmazonS3ReadOnlyAccess`).
+
+10. **What is an IAM trust policy?**
+    Defines which entities (users, services) can assume a role.
+
+11. **How do you assume an IAM role?**
+    Via AWS CLI (`sts assume-role`), console switch role, or AWS SDKs.
+
+12. **What is the principle of least privilege?**
+    Users should be granted only the permissions necessary to perform their job.
+
+13. **What are IAM access keys?**
+    Used for programmatic access (CLI, SDKs); consists of an Access Key ID and Secret Access Key.
+
+14. **How do you rotate IAM access keys securely?**
+    Create a new key, test it, then disable/delete the old one.
+
+15. **What is IAM identity federation?**
+    Grants temporary access to AWS resources via external identity providers (AD, SAML, Google, etc.).
+
+16. **What is AWS STS?**
+    Security Token Service provides temporary security credentials for IAM roles.
+
+17. **How do you audit IAM activity?**
+    Use CloudTrail, IAM Access Analyzer, and Credential Reports.
+
+18. **What are service-linked roles?**
+    IAM roles linked to specific AWS services for them to perform actions on your behalf.
+
+19. **What is a resource-based policy?**
+    Policies attached directly to resources like S3 buckets or Lambda functions.
+
+20. **What is a permissions boundary?**
+    An advanced feature to set the maximum permissions an IAM role or user can have.
+
+21. **How can you restrict a user to a specific S3 bucket only?**
+    Attach a policy allowing only actions on that bucket using ARN condition.
+
+22. **Can IAM policies deny access explicitly?**
+    Yes, using `"Effect": "Deny"`. Explicit deny always overrides allow.
+
+23. **How do you enforce MFA in IAM?**
+    Attach an IAM policy with condition: `"aws:MultiFactorAuthPresent": true`
+
+24. **What is IAM policy versioning?**
+    Policies can have multiple versions but only one active at a time (up to 5 versions).
+
+25. **What is an IAM credential report?**
+    CSV file listing all IAM users and the status of their credentials.
+
+26. **What is IAM Access Analyzer?**
+    Tool that finds unintended public or cross-account access to your resources.
+
+27. **Can IAM roles be assumed across accounts?**
+    Yes, using trust policies that allow roles from another account to assume them.
+
+28. **What tools help manage IAM permissions visually?**
+
+* IAM Policy Simulator
+* AWS Access Analyzer
+* IAM console policy editor
+
+29. **How do you restrict IAM access by IP address?**
+    Add a condition in the policy: `"aws:SourceIp": "203.0.113.0/24"`
+
+30. **What are the IAM best practices?**
+
+* Use roles, not users, for applications
+* Enable MFA
+* Rotate keys regularly
+* Apply least privilege principle
+* Audit with CloudTrail and Access Analyzer
+
+---------------------------
+
 ### **07. IAM – Identity and Access Management (Q\&A)**
 
 1. **What is IAM in AWS?**
