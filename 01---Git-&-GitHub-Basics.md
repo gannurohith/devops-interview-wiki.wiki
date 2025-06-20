@@ -1,98 +1,77 @@
-🔧 Topic 1: DevOps – GitHub Repository (Advanced | 5 Years Exp)
-🔹 Conceptual & Practical (30 Q&A)
-Q: Explain the difference between git fetch and git pull.
-A: git fetch only downloads changes, without merging them into your working branch. git pull does both: it fetches and merges changes.
 
-Q: What is GitOps and how does it relate to GitHub repositories in a DevOps workflow?
-A: GitOps is a practice of using Git as the single source of truth for infrastructure and applications. GitHub repositories track infrastructure state using declarative files (like YAML), enabling automated CI/CD.
+### **01. Git & GitHub Basics (Q\&A)**
 
-Q: Describe a CI/CD pipeline triggered via GitHub Actions.
-A: GitHub Actions can be configured to run on events like push or PR. Jobs defined in .github/workflows/*.yml file build, test, and deploy code automatically.
+1. **Explain the difference between `git fetch`, `git pull`, and `git merge`.**
+   **Answer:** `git fetch` retrieves new commits from a remote but doesn't integrate them; `git merge` integrates branches and creates a merge commit if needed; `git pull` = `fetch + merge`.
 
-Q: How would you manage secrets in a GitHub-based pipeline securely?
-A: Use GitHub Secrets (Settings > Secrets and variables) to store API keys, passwords, and tokens, and refer to them as secrets.NAME in workflows.
+2. **You need to rollback a faulty commit already pushed to `main`—how?**
+   **Answer:** Use `git revert <commit>` to create a new commit that undoes changes without rewriting history. Avoid `git reset` on shared branches.
 
-Q: How do you handle versioning and tagging in GitHub for releases?
-A: Use git tag v1.0.0 and push with git push origin v1.0.0. Tags are used for versioned releases and triggering release-based pipelines.
+3. **Describe an effective branching strategy for a CI/CD pipeline used by 5+ teams.**
+   **Answer:** GitFlow or trunk-based development. GitFlow uses `main`, `develop`, and feature/hotfix branches; trunk-based favors short-lived branches merged frequently into `main` with CI checks.
 
-Q: What is a .gitignore file? How can it be exploited if misconfigured?
-A: .gitignore tells Git which files not to track. If sensitive files (like .env) are missed, secrets might get committed by mistake.
+4. **A PR shows a merge conflict—what steps do you take to resolve it?**
+   **Answer:** Pull the latest `main`, attempt to merge: `git merge main`. Conflicts will appear. Manually resolve conflicts, mark as resolved (`git add <file>`), commit, push.
 
-Q: How do you resolve a merge conflict in GitHub?
-A: Pull the conflicting branch, resolve conflicts locally by editing files, then git add, git commit, and push back.
+5. **How can you squash multiple commits before merging?**
+   **Answer:** `git rebase -i HEAD~n`, change pick to `squash`, edit commit message, then force-push (`git push -f`) if required.
 
-Q: What is the difference between a fork and a branch?
-A: A branch is a diverging code path within the same repo. A fork is a full copy of a repo under a different user account.
+6. **Scenario: Large binary files in a repo—what’s the issue, fix?**
+   **Answer:** They bloat repository history. Use Git LFS to track binaries separately or remove history with `git filter-repo`.
 
-Q: Explain the Gitflow branching strategy.
-A: Gitflow uses separate branches for features, releases, hotfixes, and develops from the main line. It ensures structured release management.
+7. **Explain `git rebase` vs `git merge` in a shared branch context.**
+   **Answer:** `merge` preserves history and is non-destructive. `rebase` rewrites commit history, so avoid it on shared branches unless everyone agrees.
 
-Q: How would you handle a rollback using Git?
-A: Identify the stable commit with git log, then use git revert <commit> to undo changes or git reset --hard <commit> for a hard rollback (be cautious).
+8. **How do you restore a deleted local branch after switching?**
+   **Answer:** Use `git reflog` to find the last commit hash, then run `git checkout -b <branch> <commit>`.
 
-Q: How do you ensure PR quality in a multi-team GitHub repo?
-A: Use branch protection rules, code reviews, automated checks, and required approvals.
+9. **Demonstrate a cherry-pick workflow for selective bugfix.**
+   **Answer:** `git checkout hotfix`, then `git cherry-pick <SHA>`, resolve conflicts if any, test, push.
 
-Q: What are webhooks in GitHub and how are they used in DevOps?
-A: Webhooks trigger external systems (like Jenkins, Slack) on repo events (push, PR, etc.).
+10. **Explain tags vs branches; when build vs release.**
+    **Answer:** Branches move forward; tags are static snapshots. Tags are used for marking releases; branches for development workflows.
 
-Q: How do you manage large files in GitHub?
-A: Use Git LFS (Large File Storage) to store large binaries outside the regular Git history.
+11. **Your CI pipeline needs commit message linting—how integrate?**
+    **Answer:** Add a commit-msg hook or use tools like Husky or GitHub Actions with commitlint.
 
-Q: What’s the purpose of .gitattributes?
-A: It controls file-specific attributes such as line-ending normalization, merge strategies, etc.
+12. **How to configure GitHub branch protection?**
+    **Answer:** Go to Settings > Branches > Add rule. Require PR reviews, status checks, signed commits, and restrict force pushes.
 
-Q: How can you automate deployment using GitHub repository changes?
-A: Connect GitHub repo with CI/CD tools like Jenkins, ArgoCD, or GitHub Actions, configured to deploy on push/tag.
+13. **Explain `git bisect`—how find regression?**
+    **Answer:** Run `git bisect start`, mark good and bad commits, and Git will binary search for the first bad commit.
 
-Q: Scenario: You merged a PR but forgot to squash commits. How to fix?
-A: Use git rebase -i HEAD~N, squash manually, and force-push if allowed, or leave as-is and squash in the next PR.
+14. **Difference between SSH and HTTPS remotes? Which for DevOps?**
+    **Answer:** SSH uses key pairs, HTTPS uses credentials/tokens. SSH preferred in dev environments, HTTPS is often used in CI.
 
-Q: How do you write an effective commit message?
-A: Use this format: type(scope): subject. Example: fix(auth): resolve login token expiry issue.
+15. **How to work around file permission changes causing diffs?**
+    **Answer:** Set `core.fileMode=false` in Git config. This avoids flagging permission changes as diffs.
 
-Q: How would you track deployment success/failure through GitHub?
-A: Integrate GitHub Actions with Slack/Teams notifications and deployment dashboards, using workflow status.
+16. **Repo-sprawl across many microservices—how to manage?**
+    **Answer:** Use GitHub templates, mono-repo (if appropriate), submodules (rare), or automation to sync changes across repos.
 
-Q: How do you revert a merge commit?
-A: git revert -m 1 <merge_commit_hash> chooses which parent to keep.
+17. **Explain fork, clone, and upstream—how to contribute to upstream repo?**
+    **Answer:** Fork to your namespace, clone locally, add original as `upstream`, fetch and rebase from upstream, then PR.
 
-Q: Explain cherry-picking. When would you use it?
-A: git cherry-pick <commit> applies a specific commit to your current branch. Used in hotfixes or to copy features selectively.
+18. **Describe common GitHub Actions you’d implement across repos.**
+    **Answer:** CI build/test, linting, security scanning, release tagging, deployment to environments, Slack notifications.
 
-Q: How do GitHub branch protection rules enhance collaboration?
-A: Enforce review before merging, prevent force pushes, and require CI checks.
+19. **Your push was rejected—remote has changes. What do you do?**
+    **Answer:** Run `git pull --rebase`, resolve any conflicts, then push.
 
-Q: What is a Git submodule?
-A: A repository inside another repository. Useful for managing dependencies.
+20. **You want to enforce commit signing—how?**
+    **Answer:** Generate GPG or SSH key, configure `git config --global commit.gpgsign true`, enforce via GitHub settings.
 
-Q: What is GitHub CLI used for?
-A: It allows repo management, PR creation, issue tracking, etc., from the terminal using gh commands.
+21. **Explain merge commit vs fast-forward vs rebase merge.**
+    **Answer:** Merge commits preserve full history. Fast-forward simply moves HEAD. Rebase merge rewrites history for a cleaner linear flow.
 
-Q: What is semantic versioning?
-A: Format: MAJOR.MINOR.PATCH — e.g., 2.1.3. Increments depend on feature changes, backward compatibility, and bug fixes.
+22. **A branch is accidentally force-pushed—how recover?**
+    **Answer:** Use `git reflog` or GitHub UI to find the last known commit and restore it.
 
-Q: How do you create a GitHub release with changelogs automatically?
-A: Use GitHub Actions with release-drafter or conventional commits + semantic-release.
+23. **Demonstrate resolving upstream conflicts across forks.**
+    **Answer:** Add upstream remote, fetch upstream, checkout feature branch, `git rebase upstream/main`, resolve conflicts, push.
 
-Q: What is a rebase and how is it different from merge?
-A: Rebase rewrites history to make a linear commit path; merge preserves full history.
+24. **How do you remove sensitive data from Git history?**
+    **Answer:** Use `git filter-repo` or BFG to delete secrets, rotate credentials, then force-push cleaned history.
 
-Q: How do you create a GitHub Action that triggers only on PR to main?
-A:
-
-yaml
-Copy
-Edit
-on:
-  pull_request:
-    branches:
-      - main
-Q: How do you manage GitHub repo access in large organizations?
-A: Use GitHub Teams, Role-based access, SSO integration, and fine-grained permissions.
-
-Q: Describe the difference between local, remote, and tracked branches.
-A: Local: in your machine; remote: on server; tracked: local branch linked to remote.
-
-Q: Can you explain what “detached HEAD” state is?
-A: When HEAD points to a commit, not a branch. You can make changes, but they're lost unless you create a branch or tag.
+25. **Real-world: Dev sees failing build on `main` after merge—how you respond?**
+    **Answer:** Revert faulty PR, communicate issue, patch bug on a separate branch, test, push fix. Add pre-merge checks to prevent future issues.
