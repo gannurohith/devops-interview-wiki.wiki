@@ -1,4 +1,103 @@
 
+## 📁 03 - Linux Commands (Basic to Intermediate Q\&A)
+
+1. **How do you find your current working directory in Linux?**
+   `pwd` – prints the present working directory.
+
+2. **How do you list all files in a directory, including hidden ones?**
+   `ls -la`
+
+3. **How do you copy files or directories?**
+   `cp file1.txt /dest/` or `cp -r folder1/ /dest/`
+
+4. **What is the command to move or rename a file?**
+   `mv oldname.txt newname.txt` or `mv file.txt /destination/`
+
+5. **How do you delete files and folders in Linux?**
+   `rm file.txt`, `rm -r folder/`
+
+6. **How do you create a new empty file?**
+   `touch filename.txt`
+
+7. **How do you create a directory?**
+   `mkdir foldername`
+
+8. **How do you view the contents of a file?**
+   `cat file.txt`, `less file.txt`, or `more file.txt`
+
+9. **How do you search for a string inside files?**
+   `grep 'search_term' *.txt` or recursively: `grep -r 'term' /path/`
+
+10. **How do you count lines, words, or characters in a file?**
+    `wc -l`, `wc -w`, `wc -c`
+
+11. **How do you check disk usage per directory?**
+    `du -sh *`
+
+12. **How do you find running processes?**
+    `ps aux` or `top` or `htop`
+
+13. **How do you kill a process by PID?**
+    `kill <PID>` or force: `kill -9 <PID>`
+
+14. **How do you check open ports?**
+    `netstat -tuln` or `ss -tuln`
+
+15. **How do you change file permissions?**
+    `chmod 755 file.sh`
+
+16. **How do you change ownership of a file?**
+    `chown user:group file.txt`
+
+17. **How do you switch to another user?**
+    `su - username` or `sudo -i`
+
+18. **How do you schedule tasks in Linux?**
+    Use `crontab -e`, example: `0 5 * * * /path/script.sh`
+
+19. **How do you view network configuration?**
+    `ip a` or `ifconfig`
+
+20. **How do you see system resource usage?**
+    `top`, `htop`, `free -m`, `df -h`
+
+21. **How do you redirect output to a file?**
+    `command > file.txt` (overwrite) or `>>` (append)
+
+22. **How do you pipe the output of one command to another?**
+    `command1 | command2`
+
+23. **How do you compress and extract files?**
+
+* Tar: `tar -czf file.tar.gz folder/`
+* Extract: `tar -xzf file.tar.gz`
+
+24. **How do you find the path of a command?**
+    `which command` or `type command`
+
+25. **How do you monitor real-time logs?**
+    `tail -f /var/log/syslog`
+
+26. **How do you find files by name?**
+    `find /path -name 'filename.txt'`
+
+27. **How do you get help for a command?**
+    `man command` or `command --help`
+
+28. **How do you extract specific columns from a file?**
+    Use `cut` or `awk`: `cut -d':' -f1 /etc/passwd`
+
+29. **How do you run a command as root?**
+    Prefix with `sudo`: `sudo apt update`
+
+30. **How do you check system uptime?**
+    `uptime` or `who -b`
+
+
+
+
+
+--------------------------------
 ### **03. Linux Commands (Q\&A)**
 
 1. **How do you find the top 5 memory-consuming processes on a Linux server?**
