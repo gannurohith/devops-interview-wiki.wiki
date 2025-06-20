@@ -1,4 +1,119 @@
 
+
+## 📁 01 - Git & GitHub Basics (Basic to Intermediate Q\&A)
+
+1. **What is Git?**
+   Git is a distributed version control system that tracks changes in source code during software development.
+
+2. **What is GitHub?**
+   GitHub is a cloud-based hosting platform for Git repositories with collaboration and CI/CD features.
+
+3. **How do you check the current status of your Git repo?**
+   `git status` – shows modified, staged, and untracked files.
+
+4. **How do you initialize a Git repository?**
+   `git init` – initializes a new Git repository locally.
+
+5. **How do you clone a repository?**
+   `git clone <repo_url>` – copies a remote repository locally.
+
+6. **What is the difference between `git pull` and `git fetch`?**
+
+   * `git fetch` downloads changes but doesn't apply them.
+   * `git pull` fetches and merges changes into your branch.
+
+7. **How do you stage files in Git?**
+   `git add <filename>` – adds file to staging area.
+
+8. **How do you commit changes in Git?**
+   `git commit -m "message"` – records changes in the local repo.
+
+9. **How do you push commits to a remote repository?**
+   `git push origin <branch>`
+
+10. **How do you check commit history?**
+    `git log` – shows list of commits.
+
+11. **What is a branch in Git?**
+    A branch is an independent line of development in a repository.
+
+12. **How do you create and switch to a new branch?**
+    `git checkout -b <branch_name>`
+
+13. **How do you merge one branch into another?**
+
+* Checkout target branch: `git checkout main`
+* Merge: `git merge <feature_branch>`
+
+14. **What are merge conflicts and how do you resolve them?**
+    Conflicts occur when two branches modify the same lines. Resolve manually and then commit.
+
+15. **How do you discard uncommitted changes?**
+    `git checkout -- <file>` – restores file from last commit.
+
+16. **How do you remove a file from Git but keep it locally?**
+    `git rm --cached <file>`
+
+17. **What is `.gitignore` used for?**
+    Lists files/folders Git should ignore.
+
+18. **How do you revert a commit?**
+    `git revert <commit_hash>` – creates a new commit that undoes the specified one.
+
+19. **What is a pull request in GitHub?**
+    A request to merge changes from one branch into another, with review and discussion.
+
+20. **What is Git stash?**
+    Temporarily shelves uncommitted changes: `git stash`, restore with `git stash pop`
+
+21. **How do you tag a release in Git?**
+    `git tag v1.0` then `git push origin v1.0`
+
+22. **How do you see who made which changes in a file?**
+    `git blame <file>` – shows line-by-line authorship.
+
+23. **How do you squash commits in Git?**
+    Use `git rebase -i HEAD~n` to combine commits.
+
+24. **How do you undo the last commit but keep the changes?**
+    `git reset --soft HEAD~1`
+
+25. **What is the difference between `revert`, `reset`, and `checkout`?**
+
+* `revert`: create new commit that undoes a commit.
+* `reset`: move HEAD and optionally update working tree.
+* `checkout`: switch branches or restore files.
+
+26. **What is a fork in GitHub?**
+    A copy of a repository under your account to freely experiment with changes.
+
+27. **What is a Git remote?**
+    A reference to a remote repository, e.g., origin.
+
+28. **How do you list remote repositories?**
+    `git remote -v`
+
+29. **How do you resolve a detached HEAD state?**
+    Create a branch from current state: `git checkout -b <new_branch>`
+
+30. **How do you view the differences between commits?**
+    `git diff <commit1> <commit2>`
+
+-------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### **01. Git & GitHub Basics (Q\&A)**
 
 1. **Explain the difference between `git fetch`, `git pull`, and `git merge`.**
