@@ -1,4 +1,109 @@
 
+
+## 📁 09 - CloudWatch & CloudTrail (Basic to Intermediate Q\&A)
+
+1. **What is Amazon CloudWatch?**
+   A monitoring service for AWS resources and applications that collects and visualizes metrics, logs, and events.
+
+2. **What is Amazon CloudTrail?**
+   A service that enables governance, compliance, and auditing by logging all API activity in your AWS account.
+
+3. **What types of data can CloudWatch collect?**
+   Metrics, logs, events, and alarms.
+
+4. **What are custom metrics in CloudWatch?**
+   User-defined metrics sent from applications or EC2 instances using AWS CLI or SDK.
+
+5. **How do you monitor disk space or memory usage in CloudWatch?**
+   Install and configure the CloudWatch agent on the instance.
+
+6. **What is a CloudWatch alarm?**
+   A condition that watches a metric and triggers actions such as notifications or auto-scaling.
+
+7. **What are CloudWatch dashboards?**
+   Visual displays of your metrics and alarms in a single pane.
+
+8. **What is the difference between CloudWatch Logs and Metrics?**
+
+   * Logs: Captures application/system logs.
+   * Metrics: Numeric data points over time.
+
+9. **What are metric filters in CloudWatch Logs?**
+   Patterns used to extract metric data from logs.
+
+10. **How do you reduce log storage cost in CloudWatch?**
+    Set retention policies and remove unnecessary logs.
+
+11. **What is CloudWatch Logs Insights?**
+    Interactive log analytics tool using SQL-like queries.
+
+12. **How does CloudWatch Events differ from EventBridge?**
+    EventBridge is the evolved version with advanced routing and integration.
+
+13. **How can CloudWatch automate actions?**
+    By integrating alarms with Auto Scaling, SNS, or Lambda functions.
+
+14. **What are common use cases for CloudWatch?**
+
+* EC2 health monitoring
+* Lambda invocations
+* Custom app metrics
+* Real-time alerting
+
+15. **What is a CloudWatch namespace?**
+    A container for CloudWatch metrics.
+
+16. **What is the default metric resolution in CloudWatch?**
+    5 minutes (standard); 1-minute with detailed monitoring.
+
+17. **What is the max retention period for logs in CloudWatch?**
+    Indefinite unless retention is configured.
+
+18. **How is CloudTrail different from CloudWatch?**
+
+* CloudTrail: Tracks **who did what** in your AWS account.
+* CloudWatch: Monitors **what is happening** on the system level.
+
+19. **What is a CloudTrail trail?**
+    A configuration that enables CloudTrail to deliver log files to an S3 bucket.
+
+20. **What kind of activities does CloudTrail capture?**
+    All management events, some data events, and all read/write operations.
+
+21. **Can CloudTrail log data plane operations?**
+    Yes, like S3 object-level events and Lambda function invocations.
+
+22. **Where does CloudTrail store its logs?**
+    In S3 buckets and optionally send to CloudWatch Logs.
+
+23. **What is multi-region trail in CloudTrail?**
+    Collects events from all AWS regions for centralized monitoring.
+
+24. **How can you secure CloudTrail logs?**
+    Enable encryption, use access policies, and log file validation.
+
+25. **How do you monitor unauthorized API activity in CloudTrail?**
+    Use CloudWatch Alarms on specific API calls (e.g., `DeleteBucket`, `CreateUser`).
+
+26. **How do you automate response to an event in CloudTrail?**
+    Use EventBridge rules to trigger Lambda functions or notifications.
+
+27. **What is log file integrity validation in CloudTrail?**
+    Ensures the logs haven’t been tampered with using SHA-256 and digest files.
+
+28. **How do you analyze CloudTrail logs?**
+
+* Use Athena queries
+* CloudWatch Insights
+* SIEM tools
+
+29. **How long are CloudTrail logs stored by default?**
+    As long as the S3 bucket retains them.
+
+30. **How do CloudWatch and CloudTrail work together?**
+    CloudTrail logs API activity → Events routed via EventBridge → Actions/alarms managed in CloudWatch.
+
+---------------------------------------------------------
 ## 📁 08 - Route53, CDN, and S3 (Basic to Intermediate Q\&A)
 
 1. **What is Amazon Route 53?**
