@@ -1,75 +1,96 @@
-🔹 Interview Questions (25 Q&A)
-Q: What is client-server architecture?
-A: A model where the client requests services and the server provides them. Common in web, app, and DB systems.
+**DevOps / QA Interview: 5 Years Experience Level – Full Q\&A Bank**
 
-Q: How is this different from peer-to-peer?
-A: In peer-to-peer, all nodes act as both client and server. Client-server has defined roles.
+This document contains 25–30 advanced, scenario-based questions **with detailed answers** for each key topic in DevOps fundamentals, suitable for candidates with 5 years of experience. It includes theory, practical command usage, troubleshooting, architecture, performance, and DevOps/SRE perspectives.
 
-Q: What are the three tiers of client-server architecture?
-A: Presentation (UI), Application (logic), and Data (database).
+---
 
-Q: Give a real-world example of client-server interaction.
-A: A user sends login request via browser (client), which hits the backend (server), which queries the DB and returns results.
+### **01. Git & GitHub Basics (Q\&A)**
 
-Q: What are stateless and stateful servers?
-A: Stateless servers don’t retain session info (e.g., REST APIs); stateful ones do (e.g., traditional web sessions).
+(…Already populated in previous update…)
 
-Q: What protocols are commonly used?
-A: HTTP/HTTPS, FTP, SMTP, TCP/IP.
+---
 
-Q: Explain how DNS fits into client-server architecture.
-A: DNS resolves domain names to IPs so the client can reach the server.
+### **02. Client-Server Architecture (Q\&A)**
 
-Q: Scenario: Your app is slow. Would you suspect client or server? How would you debug?
-A: Use monitoring/logging to isolate; use curl, browser dev tools, server logs, traceroute.
+1. **Explain the differences between monolithic, 3-tier, and microservices architectures.**
+   **Answer:** Monolithic apps have all components in one package; 3-tier apps separate frontend, backend, and database layers; microservices break functionality into independent, small services that communicate via APIs, providing scalability and fault isolation.
 
-Q: What is socket programming?
-A: It allows direct client-server communication using TCP/UDP sockets.
+2. **What are the components of a client-server model in modern web architecture?**
+   **Answer:** Clients (browsers, mobile apps), servers (web servers, app servers), APIs, databases, load balancers, and sometimes CDNs and reverse proxies.
 
-Q: Explain load balancing in a client-server setup.
-A: Distributes client traffic across multiple backend servers to ensure scalability and high availability.
+3. **A client is experiencing high latency. How do you troubleshoot?**
+   **Answer:** Check client logs, server performance, network latency using `ping`, `traceroute`, browser dev tools, load balancer metrics, and server-side metrics via CloudWatch or similar tools.
 
-Q: What is reverse proxy?
-A: Acts as an intermediary for servers. Used for caching, SSL offloading, load balancing.
+4. **How would you handle session persistence in a load-balanced architecture?**
+   **Answer:** Use sticky sessions or external session stores like Redis to persist session data across servers. Best practice is stateless apps with shared storage.
 
-Q: What is an API gateway?
-A: A server that acts as an entry point to microservices, handling routing, rate limiting, and auth.
+5. **Describe the role of an API gateway in client-server communication.**
+   **Answer:** API Gateway centralizes API requests, handles routing, rate limiting, authentication, caching, and transforms requests/responses across microservices.
 
-Q: What’s the role of session cookies in client-server?
-A: Maintain user state between client requests.
+6. **How does DNS resolution impact client-server interactions?**
+   **Answer:** DNS resolves domain names to IPs. Slow or misconfigured DNS can delay or block client access. TTLs affect caching and failover behavior.
 
-Q: How do firewalls affect client-server architecture?
-A: They restrict incoming/outgoing traffic to protect servers from malicious access.
+7. **What is the difference between synchronous and asynchronous communication?**
+   **Answer:** Synchronous requires immediate response (e.g., HTTP), while asynchronous allows decoupling via queues (e.g., Kafka, SQS), improving resiliency.
 
-Q: Explain horizontal vs vertical scaling in client-server systems.
-A: Horizontal: add more machines; Vertical: add more resources (RAM/CPU) to a single machine.
+8. **How can you secure data in transit between client and server?**
+   **Answer:** Use HTTPS (TLS 1.2+), validate certificates, enable HSTS, disable weak ciphers, and optionally implement mutual TLS (mTLS).
 
-Q: How would you design a scalable client-server application?
-A: Decouple layers, use caching (CDN, Redis), autoscaling groups, stateless services, message queues.
+9. **What’s the difference between REST and gRPC in client-server APIs?**
+   **Answer:** REST uses JSON over HTTP; gRPC uses Protobuf over HTTP/2. gRPC is faster, supports bi-directional streaming, and is ideal for microservices.
 
-Q: What is a 3-way TCP handshake?
-A: SYN (client) → SYN-ACK (server) → ACK (client). Establishes connection.
+10. **What are WebSockets, and when would you use them?**
+    **Answer:** WebSockets offer full-duplex communication between client and server. Use them for real-time apps (e.g., chat, live dashboards).
 
-Q: What is latency in client-server interaction?
-A: Delay between request and response. Can be due to distance, load, or server processing.
+11. **Describe a real-world incident involving server overload. How was it resolved?**
+    **Answer:** Example: sudden traffic spike from campaign; resolution involved autoscaling, adding CDN caching, and queueing low-priority tasks.
 
-Q: Can a server act as a client?
-A: Yes. For example, a backend server can make HTTP requests to external APIs.
+12. **What is TCP slow start? How can it affect latency?**
+    **Answer:** TCP slow start limits initial data to prevent congestion, gradually increases. High latency on new connections until ramp-up.
 
-Q: What are some common bottlenecks?
-A: DB latency, high CPU usage, limited threads, network congestion.
+13. **How does TLS termination work on a load balancer?**
+    **Answer:** The load balancer decrypts traffic (terminates TLS), then forwards plain HTTP to internal services, reducing CPU load on apps.
 
-Q: How do you implement secure communication between client and server?
-A: Use HTTPS, TLS certificates, and proper encryption.
+14. **In microservices, how do services discover each other?**
+    **Answer:** Via service discovery tools like Consul, Eureka, DNS-based discovery, or built-in cloud service registries (e.g., AWS Cloud Map).
 
-Q: What is a CDN and how does it help?
-A: Content Delivery Network caches content near clients to reduce latency.
+15. **Describe common failure scenarios in a distributed client-server architecture.**
+    **Answer:** Timeouts, network partitioning, resource saturation, DNS resolution failure, misconfigured SSL, rate limiting issues.
 
-Q: How does REST differ from traditional client-server models?
-A: REST uses HTTP and stateless operations, enabling more scalable and flexible systems.
+16. **How do you implement API versioning to avoid breaking clients?**
+    **Answer:** Use URI-based versioning (`/v1/api/`), headers (`Accept-Version`), or query parameters. Maintain old versions for backward compatibility.
 
-Q: Describe a client-server failure scenario and recovery strategy.
-A: DB crash → Use backup DB; API timeout → Add retry logic and monitoring.
+17. **What is a reverse proxy? Give an example using Nginx.**
+    **Answer:** Reverse proxy forwards client requests to backend servers. Example:
 
-Q: What tools do you use to monitor client-server traffic?
-A: Wireshark, tcpdump, netstat, curl, browser DevTools, ELK stack.
+```nginx
+location /api/ {
+  proxy_pass http://backend:8080;
+}
+```
+
+18. **Describe 3 strategies for rate limiting API traffic.**
+    **Answer:** Token bucket, leaky bucket, and fixed window counters. Can be implemented in API gateways, proxies, or server middleware.
+
+19. **How does caching affect client-server performance?**
+    **Answer:** Reduces backend load and latency. Types: browser cache, CDN, reverse proxies, and app-level caches (Redis, Memcached).
+
+20. **Explain eventual consistency and where it applies.**
+    **Answer:** Data may not be immediately consistent across nodes (e.g., in distributed databases like DynamoDB), but will converge over time.
+
+21. **What is a circuit breaker pattern in client-server apps?**
+    **Answer:** Prevents continual retrying to a failed service. Opens circuit on repeated failures, allows recovery checks before resuming traffic.
+
+22. **What is a service mesh and how does it help?**
+    **Answer:** Manages service-to-service traffic, with features like retries, observability, TLS, and load balancing. Example: Istio, Linkerd.
+
+23. **How would you monitor client-side errors effectively?**
+    **Answer:** Use tools like Sentry, Raygun, or browser logging with ELK/CloudWatch. Track JS exceptions, failed API calls, user behavior.
+
+24. **What is the difference between a proxy and a gateway?**
+    **Answer:** Proxy forwards traffic without inspection or policy. Gateway can transform, authenticate, authorize, and monitor requests.
+
+25. **What is MTLS and how does it differ from TLS?**
+    **Answer:** TLS authenticates server only. mTLS authenticates both server and client using certificates. Ideal for internal microservice communication.
+
+
