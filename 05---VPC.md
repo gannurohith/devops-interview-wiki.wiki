@@ -1,6 +1,117 @@
 
 
-### **06. VPC – Virtual Private Cloud (Q\&A)**
+## 📁 05 - VPC (Virtual Private Cloud) (Basic to Intermediate Q\&A)
+
+1. **What is a VPC in AWS?**
+   A Virtual Private Cloud is a logically isolated network in the AWS cloud where you can launch AWS resources.
+
+2. **What components make up a VPC?**
+
+   * Subnets (public/private)
+   * Route tables
+   * Internet Gateway (IGW)
+   * NAT Gateway
+   * Security groups
+   * Network ACLs
+   * VPC Peering, etc.
+
+3. **What is a CIDR block?**
+   It defines the IP range of a VPC, e.g., 10.0.0.0/16.
+
+4. **What is the difference between a public and private subnet?**
+
+   * Public: Has a route to the internet via IGW.
+   * Private: No direct internet access.
+
+5. **How do you connect a VPC to the internet?**
+   Attach an Internet Gateway and update route tables.
+
+6. **What is an Internet Gateway?**
+   A horizontally scaled, redundant gateway for internet access to VPC resources.
+
+7. **What is a NAT Gateway?**
+   Enables instances in private subnets to access the internet without allowing inbound connections.
+
+8. **What is a route table in VPC?**
+   A set of rules (routes) that determine where network traffic is directed.
+
+9. **What are security groups in VPC?**
+   Stateful firewalls that control traffic to EC2 instances.
+
+10. **What are NACLs?**
+    Network ACLs are stateless firewalls that control traffic to subnets.
+
+11. **How do Security Groups differ from NACLs?**
+
+* SGs are stateful and operate at instance level.
+* NACLs are stateless and operate at subnet level.
+
+12. **Can you have multiple subnets in one AZ?**
+    Yes, you can divide an AZ into multiple subnets.
+
+13. **Why would you use a private subnet?**
+    To isolate sensitive resources like databases or backend servers from the internet.
+
+14. **What is VPC Peering?**
+    Allows network traffic between two VPCs via private IPs without the need for VPN or NAT.
+
+15. **What are the limitations of VPC Peering?**
+
+* Cannot transit through a third VPC.
+* Cannot overlap CIDRs.
+
+16. **What is a Transit Gateway?**
+    A scalable hub for connecting multiple VPCs, on-prem networks, or VPNs.
+
+17. **What is the default VPC?**
+    A pre-configured VPC that AWS sets up with default subnets and routing.
+
+18. **How do you secure a VPC?**
+
+* Use NACLs and SGs
+* Isolate tiers using subnets
+* Enable flow logs
+
+19. **What are VPC Flow Logs?**
+    Logs of IP traffic going to/from network interfaces in your VPC.
+
+20. **What is DNS Hostname support in VPC?**
+    Allows instances with public IPs to resolve names to public DNS.
+
+21. **Can you assign multiple CIDR blocks to a VPC?**
+    Yes, via VPC CIDR block association (useful for IP range expansion).
+
+22. **What is a VPC endpoint?**
+    Enables private connectivity to AWS services without using IGW, NAT, or VPN.
+
+23. **Difference between interface and gateway endpoints?**
+
+* Interface: ENIs for services like SSM, S3
+* Gateway: route table-based, used for S3/DynamoDB
+
+24. **How do you implement high availability in a VPC?**
+    Deploy across multiple AZs with public/private subnets, load balancers, and NAT Gateways.
+
+25. **How do you monitor VPC traffic?**
+    Use VPC Flow Logs, CloudWatch, and third-party tools like VPC Traffic Mirroring.
+
+26. **What is the maximum number of VPCs per region?**
+    Default is 5, but it can be increased via AWS support.
+
+27. **How do you access a private EC2 instance?**
+    Through a bastion host or via Systems Manager Session Manager.
+
+28. **How do you enable DNS resolution within VPC?**
+    Set `enableDnsSupport` and `enableDnsHostnames` to true.
+
+29. **What happens if you delete a VPC?**
+    All resources within are deleted, including subnets, IGW, route tables, etc.
+
+30. **Can you create overlapping CIDR blocks in different VPCs?**
+    Yes, but VPC Peering or VPN connections won’t work unless CIDRs are unique.
+
+---------------------------------------------------
+### **05. VPC – Virtual Private Cloud (Q\&A)**
 
 1. **What is a VPC in AWS? Why is it important?**
    **Answer:** VPC is a logically isolated network in AWS where you can launch AWS resources. It gives control over IP range, routing, and security.
