@@ -1,3 +1,114 @@
+
+
+## 📁 04 - Bash Scripting (Basic to Intermediate Q\&A)
+
+1. **What is a Bash script?**
+   A Bash script is a text file containing a sequence of commands that are executed by the Bash shell.
+
+2. **How do you make a Bash script executable?**
+   Use `chmod +x script.sh`
+
+3. **How do you run a Bash script?**
+   `./script.sh` or `bash script.sh`
+
+4. **How do you pass arguments to a Bash script?**
+   Use `$1`, `$2`, etc. inside the script. Example: `./script.sh arg1 arg2`
+
+5. **How do you read user input in a Bash script?**
+   `read -p "Enter value: " var`
+
+6. **How do you perform conditional checks?**
+   `if [ condition ]; then ... fi`
+
+7. **How do you compare two numbers in Bash?**
+   Use `-eq`, `-ne`, `-gt`, `-lt`, `-ge`, `-le`
+
+8. **How do you compare two strings in Bash?**
+   `if [ "$str1" = "$str2" ]; then ...`
+
+9. **How do you loop through a list of values?**
+   `for i in val1 val2; do echo $i; done`
+
+10. **How do you loop through lines in a file?**
+    `while read line; do echo "$line"; done < file.txt`
+
+11. **How do you define and use a function in Bash?**
+
+```bash
+myfunc() {
+  echo "Hello"
+}
+myfunc
+```
+
+12. **What is `$?` in Bash?**
+    It holds the exit status of the last command (0 = success).
+
+13. **How do you exit a script with a specific code?**
+    `exit 1` (for error), `exit 0` (for success)
+
+14. **What is `set -e` used for?**
+    Causes the script to exit on any command that fails.
+
+15. **What is a shebang (`#!`) in Bash?**
+    It tells the system which interpreter to use: `#!/bin/bash`
+
+16. **How do you comment in Bash?**
+    With `#`, e.g., `# This is a comment`
+
+17. **How do you append to a file from within a script?**
+    `echo "text" >> file.txt`
+
+18. **How do you check if a file exists?**
+    `if [ -f filename ]; then ...`
+
+19. **How do you check if a directory exists?**
+    `if [ -d dirname ]; then ...`
+
+20. **What is the difference between `==` and `-eq`?**
+    `==` is for strings, `-eq` is for numbers.
+
+21. **How do you print the current date and time in a script?**
+    `date`
+
+22. **How do you redirect both stdout and stderr to a file?**
+    `command > output.txt 2>&1`
+
+23. **How do you trap signals in Bash?**
+    `trap 'cleanup' SIGINT SIGTERM` – runs `cleanup` function on CTRL+C or termination.
+
+24. **How do you use `case` statement in Bash?**
+
+```bash
+case $var in
+  val1) echo "One";;
+  val2) echo "Two";;
+esac
+```
+
+25. **How do you perform arithmetic in Bash?**
+    `result=$((a + b))`
+
+26. **What does `[[ ... ]]` do in Bash?**
+    It's a more powerful test syntax than `[ ... ]`, supporting pattern matching.
+
+27. **How do you debug a Bash script?**
+    Run with `bash -x script.sh`
+
+28. **How do you source another script?**
+    `. script.sh` or `source script.sh`
+
+29. **How do you schedule a script to run periodically?**
+    Use `crontab -e`, add: `0 * * * * /path/script.sh`
+
+30. **How do you break out of a loop?**
+    Use `break` to exit the loop early.
+
+------------------------------------------------------
+
+
+
+
 ### **04. Bash Scripting (Q\&A)**
 
 1. **Write a script to monitor disk usage and alert if usage exceeds 80%.**
