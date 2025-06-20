@@ -1,14 +1,103 @@
-**DevOps / QA Interview: 5 Years Experience Level – Full Q\&A Bank**
 
-This document contains 25–30 advanced, scenario-based questions **with detailed answers** for each key topic in DevOps fundamentals, suitable for candidates with 5 years of experience. It includes theory, practical command usage, troubleshooting, architecture, performance, and DevOps/SRE perspectives.
 
----
+## 📁 02 - Client-Server Architecture (Basic to Intermediate Q\&A)
 
-### **01. Git & GitHub Basics (Q\&A)**
+1. **What is Client-Server Architecture?**
+   A model where clients request services and servers provide them, typically over a network.
 
-(…Already populated in previous update…)
+2. **What are the main components of this architecture?**
 
----
+   * Client: initiates requests
+   * Server: processes and responds
+   * Network: facilitates communication
+
+3. **Can you give real-world examples of client-server systems?**
+
+   * Web browser (client) ↔ Web server (e.g., Apache, Nginx)
+   * Mobile app ↔ Backend API
+
+4. **How does HTTP fit into client-server architecture?**
+   HTTP is the protocol enabling client-server communication over the web.
+
+5. **What is a stateless server?**
+   A server that doesn't retain session data between requests. Each request must contain all necessary info.
+
+6. **How is state managed in stateless systems?**
+   Via tokens (JWTs), cookies, or external stores like Redis.
+
+7. **What’s the difference between client-server and peer-to-peer architecture?**
+
+   * Client-server: centralized control.
+   * Peer-to-peer: equal nodes, no central authority.
+
+8. **What are some benefits of client-server architecture?**
+
+   * Centralized management
+   * Easier scaling and maintenance
+   * Security policies can be enforced
+
+9. **What are common challenges in this model?**
+
+   * Server bottlenecks
+   * Single point of failure
+   * Latency over networks
+
+10. **How do load balancers support this architecture?**
+    Distribute requests among multiple servers to improve performance and availability.
+
+11. **How does DNS fit into client-server communication?**
+    Resolves human-readable names (e.g., google.com) to IP addresses needed to connect to servers.
+
+12. **What is an API in this context?**
+    An interface through which clients interact with server logic (e.g., REST or GraphQL APIs).
+
+13. **What are some client-side technologies?**
+
+* HTML, CSS, JavaScript
+* React, Angular, Flutter
+
+14. **What are some server-side technologies?**
+
+* Node.js, Python, Java, PHP
+* Databases: MySQL, MongoDB
+
+15. **What is latency and how does it impact this model?**
+    Latency is delay in communication, which can cause slowness or timeouts.
+
+16. **How do retries and timeouts work between client and server?**
+    Clients often retry failed requests; timeout defines how long they wait before giving up.
+
+17. **How is data secured between client and server?**
+    Use of HTTPS (TLS encryption), token-based auth (OAuth2, JWT).
+
+18. **What is a reverse proxy?**
+    A server that sits in front of backend servers, forwarding client requests and possibly caching responses.
+
+19. **Can clients talk to multiple servers at once?**
+    Yes, using multithreading, async calls, or service meshes.
+
+20. **How are microservices deployed in client-server models?**
+    Each service acts as a mini-server, often exposed via API Gateway.
+
+21. **What is a 3-tier architecture?**
+
+* Presentation (client)
+* Logic (application server)
+* Data (database server)
+
+22. **How are sessions handled in client-server systems?**
+    Through cookies, tokens, or session IDs stored on client or server.
+
+23. **What’s the role of a firewall in this model?**
+    Filters network traffic to protect servers from unauthorized access.
+
+24. **How does caching work between client and server?**
+    Data stored temporarily (e.g., in browser or CDN) to reduce repeat server hits.
+
+25. **What is a WebSocket and how does it enhance this model?**
+    A protocol enabling real-time, bi-directional communication between client and server.
+
+----------------------------------------------------
 
 ### **02. Client-Server Architecture (Q\&A)**
 
