@@ -1,4 +1,108 @@
 
+### CloudWatch:
+
+1. **What is Amazon CloudWatch?**
+   A monitoring and observability service for AWS cloud resources and applications.
+
+2. **What components does CloudWatch offer?**
+   Metrics, Logs, Alarms, Dashboards, and Events (now Amazon EventBridge).
+
+3. **What are custom metrics in CloudWatch?**
+   User-defined metrics published to CloudWatch using CLI, SDKs, or CloudWatch Agent.
+
+4. **How do you monitor memory and disk usage in EC2 via CloudWatch?**
+   Install and configure the CloudWatch agent to publish OS-level metrics.
+
+5. **What are CloudWatch Alarms?**
+   They watch metrics and trigger actions (e.g., SNS notification, Auto Scaling).
+
+6. **What are metric filters in CloudWatch Logs?**
+   Rules to extract metric data from logs to trigger alarms.
+
+7. **What is CloudWatch Logs Insights?**
+   Interactive query tool for log data using a SQL-like language.
+
+8. **Difference between standard and detailed monitoring?**
+
+   * Standard: 5-minute intervals
+   * Detailed: 1-minute intervals (extra cost)
+
+9. **Can CloudWatch trigger Lambda functions?**
+   Yes, using EventBridge rules or alarm actions.
+
+10. **How do you visualize metrics?**
+    Use CloudWatch Dashboards to create custom visual panels.
+
+### CloudTrail:
+
+11. **What is AWS CloudTrail?**
+    A service that logs all API calls made within an AWS account for auditing.
+
+12. **What types of events does CloudTrail record?**
+
+* Management events (e.g., IAM, EC2 actions)
+* Data events (e.g., S3 object access, Lambda invokes)
+* Insights events (unusual activity)
+
+13. **What is a CloudTrail trail?**
+    A configuration to deliver events to an S3 bucket and optionally CloudWatch Logs.
+
+14. **Difference between single-region and multi-region trails?**
+
+* Single-region: logs events only from one region.
+* Multi-region: captures all global and regional API calls.
+
+15. **Where are CloudTrail logs stored?**
+    Typically in an S3 bucket defined during trail creation.
+
+16. **Can you create multiple trails in an account?**
+    Yes, multiple trails can exist, but each logs the same events.
+
+17. **How do you ensure CloudTrail logs haven’t been tampered with?**
+    Enable log file validation using SHA-256 hashes and digest files.
+
+18. **What is the use of CloudTrail Insights?**
+    Detects unusual activity patterns like spikes in API call volume.
+
+19. **How can CloudTrail be integrated with CloudWatch?**
+    Events can be streamed to CloudWatch Logs for real-time analysis and alerting.
+
+20. **How do you restrict access to CloudTrail logs?**
+    Use S3 bucket policies, enable encryption, and IAM permissions.
+
+21. **How do you identify who deleted a resource?**
+    Search CloudTrail logs for Delete actions and examine the `userIdentity` field.
+
+22. **What are CloudTrail event selectors?**
+    Filters to include/exclude data events (e.g., log only certain S3 buckets).
+
+23. **How long does AWS store CloudTrail event history?**
+    Default event history is available for 90 days in the console. Longer retention via S3.
+
+24. **Can CloudTrail track CLI, SDK, and Console activity?**
+    Yes, it logs all API calls regardless of the access method.
+
+25. **How can you analyze CloudTrail logs?**
+    Use Amazon Athena, CloudWatch Logs Insights, or third-party SIEM tools.
+
+26. **How do you automate response to suspicious activity?**
+    Use EventBridge rules to trigger Lambda functions for remediation.
+
+27. **Can you monitor cross-account activity with CloudTrail?**
+    Yes, by setting up organization-level trails in AWS Organizations.
+
+28. **What is the default log delivery delay in CloudTrail?**
+    Within 15 minutes of the API call.
+
+29. **How can CloudTrail help in compliance audits?**
+    It provides immutable API history that helps prove who did what and when.
+
+30. **What is the pricing model for CloudTrail?**
+
+* First copy of management events: free
+* Additional copies, data events, insights: charged per usage
+
+-------------------------------------------------
 ### **09. CloudWatch & CloudTrail (Q\&A)**
 
 1. **What is Amazon CloudWatch and its main purpose?**
