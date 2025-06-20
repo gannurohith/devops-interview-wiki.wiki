@@ -1,5 +1,108 @@
 
 
+## 📁 10 - Load Balancers (Basic to Intermediate Q\&A)
+
+1. **What is a Load Balancer in AWS?**
+   A Load Balancer automatically distributes incoming application traffic across multiple targets like EC2 instances.
+
+2. **What are the types of Load Balancers in AWS?**
+
+   * Application Load Balancer (ALB)
+   * Network Load Balancer (NLB)
+   * Gateway Load Balancer (GLB)
+   * Classic Load Balancer (deprecated)
+
+3. **When should you use an Application Load Balancer?**
+   For HTTP/HTTPS traffic with advanced routing (path, host-based) and WebSocket support.
+
+4. **When is a Network Load Balancer appropriate?**
+   For TCP/UDP traffic requiring ultra-low latency and static IP support.
+
+5. **What is a Target Group?**
+   A logical grouping of instances or IPs used by ALB/NLB to route traffic.
+
+6. **How do health checks work in load balancers?**
+   They monitor the health of registered targets and route traffic only to healthy ones.
+
+7. **What protocols does ALB support?**
+   HTTP, HTTPS, and WebSocket (ws/wss).
+
+8. **What protocols does NLB support?**
+   TCP, TLS, UDP.
+
+9. **Can one Load Balancer route traffic to multiple target groups?**
+   Yes, based on rules and listener conditions (for ALB).
+
+10. **What is a listener in ELB?**
+    A process that checks for connection requests using a configured protocol and port.
+
+11. **How do you perform SSL termination at the load balancer?**
+    Configure an HTTPS listener with an SSL certificate on ALB/NLB.
+
+12. **What is host-based routing in ALB?**
+    Route traffic to target groups based on the hostname in the request.
+
+13. **What is path-based routing in ALB?**
+    Routes traffic based on the URL path (e.g., `/api/*` → backend1).
+
+14. **Can Load Balancers span multiple AZs?**
+    Yes, they are designed to be highly available across AZs.
+
+15. **How do you protect your Load Balancer from DDoS attacks?**
+    Use AWS Shield (standard is included), WAF for ALB, and security groups.
+
+16. **What are sticky sessions?**
+    A feature (session affinity) to bind a user's session to a specific target.
+
+17. **Which Load Balancers support sticky sessions?**
+    ALB (via cookies) and Classic Load Balancer (via duration).
+
+18. **What is cross-zone load balancing?**
+    Distributes traffic evenly across all targets in all enabled AZs.
+
+19. **Can ALB redirect HTTP to HTTPS?**
+    Yes, via listener rules with redirect actions.
+
+20. **What is the idle timeout for Load Balancers?**
+    ALB default is 60 seconds, configurable.
+
+21. **Can NLB assign static IPs?**
+    Yes, supports static IPs and Elastic IP addresses.
+
+22. **What’s the difference between ALB and NLB?**
+
+* ALB: Layer 7, advanced routing
+* NLB: Layer 4, high performance, static IP
+
+23. **How do you monitor Load Balancer metrics?**
+    Use CloudWatch metrics like `RequestCount`, `TargetResponseTime`, `HTTPCode_ELB_5XX`, etc.
+
+24. **What causes a 5XX error in ALB?**
+    Internal error in the ALB or unresponsive/incompatible target.
+
+25. **How do you register and deregister targets?**
+    Use the AWS Console, CLI (`register-targets`, `deregister-targets`) or Auto Scaling groups.
+
+26. **Can Load Balancers serve static content?**
+    Not directly – serve via S3/CloudFront; ALB routes dynamic requests.
+
+27. **What are listener rules in ALB?**
+    Evaluate conditions (host/path) and forward traffic to appropriate target groups.
+
+28. **What happens if all targets in a group are unhealthy?**
+    The Load Balancer returns 503 Service Unavailable.
+
+29. **How do you debug target health issues?**
+
+* Check health check configuration
+* Review logs and metrics
+* Test manually using curl or telnet
+
+30. **Can a Load Balancer route traffic to Lambda functions?**
+    Yes, ALB supports Lambda as a target.
+
+--------------------------------------------------------------
+
 ### **10. Load Balancers – ALB, NLB, CLB (Q\&A)**
 
 1. **What are the three types of Elastic Load Balancers in AWS?**
