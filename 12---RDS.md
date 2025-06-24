@@ -99,3 +99,176 @@
     Aurora has faster failover due to shared storage and replicas.
 
 ---
+# DevOps / QA Interview Q\&A Bank – GitHub Markdown Version
+
+This document contains **basic to intermediate level questions and answers** for interview preparation in DevOps, focused on practical concepts, definitions, and best practices. Each topic includes **25–30** clear, concise entries in a GitHub-friendly Markdown format.
+
+---------------------
+## 📁 12 - RDS (Relational Database Service) (Scenario-Based Q\&A for 5+ Years Experience)
+
+1. **Scenario: Your application experiences increased read latency during peak traffic. What steps would you take to troubleshoot and resolve this issue in RDS?**
+
+   * Review CloudWatch metrics (ReadIOPS, CPUUtilization)
+   * Analyze slow query logs and Performance Insights
+   * Check if Read Replicas are being utilized efficiently
+   * Consider scaling the instance or implementing caching
+
+2. **Scenario: You need to ensure zero data loss and automatic failover for a mission-critical database. What RDS features will you enable?**
+
+   * Enable Multi-AZ deployment
+   * Turn on automated backups and log backups
+   * Ensure proper monitoring and alarms for failover
+
+3. **Scenario: You receive an alert that your RDS instance has reached 95% storage utilization. How do you prevent downtime?**
+
+   * Enable storage auto-scaling
+   * Manually increase allocated storage if needed
+   * Investigate large tables or binary logs consuming space
+
+4. **Scenario: A developer complains about intermittent 'Too many connections' errors. What do you check and how do you fix it?**
+
+   * Analyze DB parameter `max_connections`
+   * Check application connection pooling
+   * Use RDS Proxy to manage database connections more efficiently
+
+5. **Scenario: Your RDS maintenance window is overlapping with peak traffic hours. What changes should you make?**
+
+   * Modify the preferred maintenance window to off-peak times
+   * Use blue/green deployments (for Aurora) for zero-downtime patching
+
+6. **Scenario: You want to audit who accessed the RDS database and when. What services or features do you enable?**
+
+   * Enable CloudTrail logging for API access
+   * Turn on enhanced monitoring and DB logs
+   * Use IAM authentication for granular tracking
+
+7. **Scenario: Application queries are showing erratic performance. What are your steps to analyze and optimize?**
+
+   * Enable and check slow query log
+   * Use Performance Insights to identify problematic queries
+   * Check for missing indexes or table scans
+
+8. **Scenario: You need to replicate your RDS MySQL database across regions. How do you do it?**
+
+   * Enable cross-region Read Replicas
+   * Ensure VPC peering/security group access
+   * Monitor replication lag
+
+9. **Scenario: You are required to apply a major version upgrade to your production RDS DB. How do you proceed with minimal impact?**
+
+   * Clone or snapshot the DB in staging and test the upgrade
+   * Use blue/green or multi-versioning strategies
+   * Perform upgrade during low traffic with backups enabled
+
+10. **Scenario: Your team wants to connect RDS to an on-prem app securely. How do you architect this?**
+
+* Use AWS Direct Connect or VPN
+* Ensure RDS is in a private subnet
+* Configure proper routing and security group rules
+
+11. **Scenario: Restore your RDS DB to a state it was in 12 hours ago due to a data corruption issue.**
+
+* Use point-in-time recovery with automated backups
+* Restore to a new DB instance to avoid affecting live DB
+
+12. **Scenario: What if your Multi-AZ standby is not failing over as expected?**
+
+* Verify health checks and logs
+* Use `describe-db-instances` to inspect failover status
+* Open AWS Support case if needed
+
+13. **Scenario: A read replica is experiencing replication lag. What can cause this and how do you fix it?**
+
+* High load or slow queries
+* Network latency or IOPS bottleneck
+* Upgrade instance size or add more replicas
+
+14. **Scenario: Cost is rising due to RDS. How do you optimize pricing for the current workload?**
+
+* Use reserved instances
+* Enable storage autoscaling only when needed
+* Optimize queries and connections to reduce overprovisioning
+
+15. **Scenario: You are migrating an on-prem MySQL DB to RDS with minimal downtime. What service do you use?**
+
+* Use AWS Database Migration Service (DMS)
+* Set up continuous replication until final cutover
+
+16. **Scenario: The application needs to connect securely without exposing credentials. What feature do you implement?**
+
+* Use IAM Database Authentication with SSL encryption
+* Store credentials in AWS Secrets Manager
+
+17. **Scenario: An RDS instance is publicly accessible by mistake. What’s your response plan?**
+
+* Immediately disable public access flag
+* Adjust security group rules
+* Rotate all credentials
+
+18. **Scenario: You want to periodically archive old data from your database. How do you automate this?**
+
+* Use stored procedures or scheduled Lambda jobs
+* Offload to S3 or a data warehouse like Redshift
+
+19. **Scenario: An app is experiencing timeout errors when writing to the DB. What do you check?**
+
+* Check DB CPU, write IOPS, and lock contention
+* Review slow query logs
+* Tune schema and queries
+
+20. **Scenario: A large schema change needs to be applied. How do you ensure safe deployment?**
+
+* Clone the DB and test changes
+* Use tools like pt-online-schema-change
+* Apply changes in maintenance window
+
+21. **Scenario: How do you monitor and alert for long-running queries?**
+
+* Enable CloudWatch metrics and custom alerts
+* Use RDS Performance Insights or query monitoring tools
+
+22. **Scenario: You need to isolate analytics workloads from transactional queries. What architecture would you use?**
+
+* Direct analytics to Read Replicas
+* Use Aurora’s cluster endpoints to isolate traffic
+
+23. **Scenario: You accidentally dropped a critical table. How do you recover quickly?**
+
+* Use point-in-time restore to a new DB
+* Extract only the lost table from backup
+* Minimize downtime by running restore in parallel
+
+24. **Scenario: You need to restrict which developers can perform destructive actions on RDS. How do you enforce this?**
+
+* Use fine-grained IAM policies and roles
+* Enable CloudTrail auditing and monitor API calls
+
+25. **Scenario: You want to test database failover. How do you simulate it safely?**
+
+* Use AWS CLI to trigger failover manually
+* Monitor DNS switch and app impact during event
+
+26. **Scenario: You need to audit DB performance over 6 months. What tool helps?**
+
+* RDS Performance Insights with extended retention
+* CloudWatch Logs and Metrics stored in S3
+
+27. **Scenario: You are tasked to implement disaster recovery in a new region. How do you plan RDS DR strategy?**
+
+* Enable cross-region snapshot copy or Read Replica
+* Automate restore in DR region
+* Test periodically
+
+28. **Scenario: You want to restrict access to RDS by IP. How do you do it?**
+
+* Modify security group inbound rules for specific CIDRs
+
+29. **Scenario: You need to enforce encryption for all data in transit and at rest. What features support this?**
+
+* Enable TLS
+* Use KMS encryption for volumes and backups
+
+30. **Scenario: Team wants self-service DB restores without admin access. How do you implement this safely?**
+
+* Create Lambda-backed automation using IAM roles
+* Allow read-only access to snapshots or PIT restore via API
