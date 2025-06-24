@@ -98,11 +98,6 @@
 30. **How is failover different in Aurora vs RDS?**
     Aurora has faster failover due to shared storage and replicas.
 
----
-# DevOps / QA Interview Q\&A Bank – GitHub Markdown Version
-
-This document contains **basic to intermediate level questions and answers** for interview preparation in DevOps, focused on practical concepts, definitions, and best practices. Each topic includes **25–30** clear, concise entries in a GitHub-friendly Markdown format.
-
 ---------------------
 ## 📁 12 - RDS (Relational Database Service) (Scenario-Based Q\&A for 5+ Years Experience)
 
