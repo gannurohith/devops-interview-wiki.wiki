@@ -17,7 +17,7 @@ A structured, version-controlled, and professional DevOps prep space.
 - [[10 - Autoscaling groups]]
 - [[11 - S3]]
 - [[12 - RDS]]
-- [[13 - CI/CD Concepts (Jenkins, GitHub Actions)]]
+- [[13 - Jenkins ]]
 - [[14 - Docker and Containers]]
 - [[15 - Kubernetes Basics]]
 - [[16 - Troubleshooting Scenarios]]
