@@ -18,7 +18,7 @@ A structured, version-controlled, and professional DevOps prep space.
 - [[11 - S3]]
 - [[12 - RDS]]
 - [[13 - Jenkins ]]
-- [[14 - Docker and Containers]]
+- [[14 - Terraform ]]
 - [[15 - Kubernetes Basics]]
 - [[16 - Troubleshooting Scenarios]]
 - [[17 - Behavioral + Leadership Principles]]
