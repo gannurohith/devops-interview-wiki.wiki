@@ -20,7 +20,7 @@ A structured, version-controlled, and professional DevOps prep space.
 - [[13 - Jenkins ]]
 - [[14 - Terraform ]]
 - [[15 - Docker]]
-- [[16 - Troubleshooting Scenarios]]
+- [[16 - ECS]]
 - [[17 - Behavioral + Leadership Principles]]
 - [[18 - apachetomcat & nginx and apache]]
 
