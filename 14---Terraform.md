@@ -273,3 +273,188 @@ Then add the resource manually to `.tf` file.
 ---
 
 more
+
+
+# Terraform Scenario-Based Questions (5 Years Experience)
+
+## 1. 🔐 State File Management (Collaboration Scenario)
+
+**Scenario:**  
+Your team is working on a shared Terraform project. The `.tfstate` file is stored locally, and multiple team members are applying changes. One day, the `.tfstate` file is accidentally deleted.
+
+**Questions:**  
+- What are the risks of using a local state file in a team setup?  
+- How would you redesign this setup to support collaboration?  
+- How can AWS services be used for secure remote state storage and locking?
+
+**Expected Answer:**  
+- Risks: State drift, overwrites, lost state history, concurrency issues.  
+- Solution: Use `backend "s3"` with versioning. Enable locking using `DynamoDB`.  
+- Benefits: Shared state, history, conflict prevention.
+
+---
+
+## 2. 📦 Using Modules for Multi-Environment Setup
+
+**Scenario:**  
+You manage environments like `dev`, `staging`, and `prod`. You want to avoid repeating code for each.
+
+**Questions:**  
+- How would you structure Terraform code using modules?  
+- How do you pass different variable values for each environment?  
+- How can you ensure environment isolation?
+
+**Expected Answer:**  
+- Use a root module per environment: `/envs/dev`, `/envs/prod`  
+- Reference reusable modules in `/modules`  
+- Use `.tfvars` files or `workspace`-based variable injection  
+- Isolate state files using different backends or workspaces
+
+---
+
+## 3. 🛠️ Resource Drift & Terraform Plan Discrepancy
+
+**Scenario:**  
+A resource (e.g., EC2 instance) was manually modified in AWS. Your next `terraform plan` shows changes you didn’t expect.
+
+**Questions:**  
+- What caused this discrepancy?  
+- How can you detect and fix such issues?  
+- What command shows actual resource changes?
+
+**Expected Answer:**  
+- Manual changes cause drift  
+- Use `terraform plan` and `terraform refresh`  
+- `terraform state show <resource>` to inspect state  
+- Either re-import or reapply using `terraform apply`
+
+---
+
+## 4. 🔁 Reusing Infrastructure with Workspaces
+
+**Scenario:**  
+You are using the same Terraform configuration to deploy into multiple environments but want to avoid code duplication.
+
+**Questions:**  
+- What is the role of workspaces?  
+- How do workspaces differ from modules?  
+- How would you structure the backend to avoid state collisions?
+
+**Expected Answer:**  
+- Workspaces allow multiple states using same config  
+- Different from modules (code reuse vs. state separation)  
+- Use dynamic S3 key with `${terraform.workspace}` for state separation
+
+---
+
+## 5. 🔄 Terraform Looping for Dynamic Resources
+
+**Scenario:**  
+You want to create 3 EC2 instances with different AMI IDs and instance types from a list.
+
+**Questions:**  
+- How can you achieve this using Terraform?  
+- What’s the difference between `count` and `for_each`?  
+- How do you ensure naming and tagging are unique per instance?
+
+**Expected Answer:**  
+- Use `for_each` on a map of AMI/type combinations  
+- `count` is index-based; `for_each` is key-based  
+- Use dynamic interpolation for `name`, `tags`, etc.
+
+---
+
+## 6. 🧪 CI/CD Integration with Terraform
+
+**Scenario:**  
+You want to integrate Terraform with Jenkins/GitHub Actions for automated deployments.
+
+**Questions:**  
+- What security measures would you take in CI/CD?  
+- How do you handle Terraform plan approvals?  
+- How do you store sensitive credentials?
+
+**Expected Answer:**  
+- Use `terraform init`, `plan`, `apply` stages  
+- Store secrets in GitHub Actions Secrets / Jenkins Credentials  
+- Use `terraform plan -out=plan.out` and a manual approval before `apply plan.out`
+
+---
+
+## 7. 🔍 Troubleshooting Terraform Apply Failures
+
+**Scenario:**  
+A Terraform apply fails halfway due to an IAM permission issue. Some resources are already created.
+
+**Questions:**  
+- How do you recover from this failure?  
+- How do you avoid partial state corruption?  
+- What best practices prevent this?
+
+**Expected Answer:**  
+- Fix permission, rerun `terraform apply`  
+- Avoid using `-target` unless necessary  
+- Use `plan` before apply, test in sandbox
+
+---
+
+## 8. 🚫 Preventing Accidental Resource Deletion
+
+**Scenario:**  
+You accidentally removed a critical production resource from your Terraform code and applied it, which deleted the resource in AWS.
+
+**Questions:**  
+- How do you prevent such accidents?  
+- What Terraform features help avoid this?  
+- How would you recover the deleted resource?
+
+**Expected Answer:**  
+- Use `lifecycle { prevent_destroy = true }`  
+- Use `terraform plan` with `-detailed-exitcode` in CI  
+- Restore from backup or recreate using original state
+
+---
+
+## 9. 🔐 Managing Secrets in Terraform
+
+**Scenario:**  
+You need to pass a database password to an RDS instance securely without hardcoding it in `.tf` files.
+
+**Questions:**  
+- How can secrets be managed securely in Terraform?  
+- What are the risks of using plain text variables?  
+- Suggest a cloud-native secret store solution.
+
+**Expected Answer:**  
+- Avoid plain text in code or state  
+- Use `terraform variables` with `sensitive = true`  
+- Integrate with AWS Secrets Manager or Vault
+
+---
+
+## 10. 🌍 Multi-Region Deployment
+
+**Scenario:**  
+You want to deploy the same stack in multiple AWS regions.
+
+**Questions:**  
+- How do you structure code to support multi-region deployment?  
+- How would you manage region-specific variables?  
+- How can you deploy in parallel to multiple regions?
+
+**Expected Answer:**  
+- Use a region loop with `for_each` at the root module  
+- Pass `provider` blocks with alias and region-specific configuration  
+- Use `-target` or separate pipelines to deploy in parallel
+
+---
+
+**💡 Tip:**  
+For real-world Terraform expertise, focus on:
+- State management
+- Modular architecture
+- CI/CD automation
+- Error recovery
+- Team workflows
+
+
