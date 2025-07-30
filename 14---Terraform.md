@@ -458,3 +458,184 @@ For real-world Terraform expertise, focus on:
 - Team workflows
 
 
+# More Terraform Scenario-Based Questions (Advanced Level)
+
+## 11. 🛡️ IAM Policy Misconfiguration Detection
+
+**Scenario:**  
+You define IAM policies via Terraform, but a security audit reveals that one policy allows `"Action": "*"` on `"Resource": "*"`.
+
+**Questions:**  
+- How can you avoid overly permissive IAM policies in Terraform?  
+- What tools or plugins help catch such misconfigurations?  
+- How would you fix this in a production-safe way?
+
+**Expected Answer:**  
+- Avoid `"*"` by scoping actions/resources  
+- Use `terraform-compliance`, `OPA`, or `tfsec` for policy checks  
+- Update policy JSON to only required permissions and reapply safely
+
+---
+
+## 12. 🌐 VPC Peering and Dependency Handling
+
+**Scenario:**  
+You create VPC peering connections between two VPCs defined in separate Terraform workspaces.
+
+**Questions:**  
+- How do you manage cross-workspace dependencies?  
+- How do you pass VPC IDs between modules or workspaces?  
+- How would you prevent circular dependencies?
+
+**Expected Answer:**  
+- Use `terraform_remote_state` data source  
+- Outputs from one workspace used as input in another  
+- Keep workspaces independent and follow dependency graph rules
+
+---
+
+## 13. 💣 Handling Provider Version Mismatch
+
+**Scenario:**  
+A Terraform run fails due to a new incompatible version of the AWS provider.
+
+**Questions:**  
+- How do you control provider versions in a team setup?  
+- What’s the impact of `required_providers` block?  
+- How do you upgrade safely?
+
+**Expected Answer:**  
+- Lock provider version in `required_providers`  
+- Use `.terraform.lock.hcl` to ensure version pinning  
+- Test in non-prod, run `terraform init -upgrade`
+
+---
+
+## 14. 🔄 Blue/Green Deployment Strategy
+
+**Scenario:**  
+You want zero-downtime infrastructure updates using Terraform.
+
+**Questions:**  
+- How do you implement blue/green deployments using Terraform?  
+- What Terraform features help with this?  
+- How do you switch traffic safely?
+
+**Expected Answer:**  
+- Create both green and blue stacks  
+- Use `aws_lb_listener_rule` or Route53 failover policies  
+- Switch traffic after verification, destroy old stack after cutover
+
+---
+
+## 15. 🔎 Resource Import and State Syncing
+
+**Scenario:**  
+Your company has a lot of manually created infrastructure. You need to bring it under Terraform control.
+
+**Questions:**  
+- How do you import existing AWS resources into Terraform?  
+- What precautions must be taken before importing?  
+- How do you write HCL for imported resources?
+
+**Expected Answer:**  
+- Use `terraform import` with correct resource address  
+- Write matching `.tf` files before importing  
+- Run `terraform plan` to confirm no drift or destroy
+
+---
+
+## 16. 🧱 Terraform and Infrastructure Layer Separation
+
+**Scenario:**  
+You want to separate network, compute, and app resources in your Terraform codebase.
+
+**Questions:**  
+- How would you structure your code?  
+- How do you ensure each layer can be updated independently?  
+- How do you share data between layers?
+
+**Expected Answer:**  
+- Use modules per layer, with root modules in different folders  
+- Use `terraform_remote_state` to pass outputs  
+- Define clear boundaries and apply layer-wise
+
+---
+
+## 17. 📋 Terraform Plan Review in GitOps Workflow
+
+**Scenario:**  
+You’re using GitOps to deploy infra changes. Every PR must include a Terraform plan output.
+
+**Questions:**  
+- How do you automate plan generation in a PR pipeline?  
+- How do you ensure plans are approved before apply?  
+- What security practices must be followed?
+
+**Expected Answer:**  
+- Use GitHub Actions or GitLab CI to generate plan on PR  
+- Save `terraform plan -out=plan.tfplan` and require manual approval  
+- Mask secrets and use environment-scoped credentials
+
+---
+
+## 18. 🔄 Rollback on Failed Apply
+
+**Scenario:**  
+A `terraform apply` partially fails due to service limits or runtime errors.
+
+**Questions:**  
+- What’s the state of the infrastructure after failure?  
+- How can you recover and rollback?  
+- Can Terraform automatically revert changes?
+
+**Expected Answer:**  
+- Some resources may be created, some not → partial state  
+- Use plan to detect drift, re-apply after fixing issue  
+- Terraform doesn’t auto-rollback → need manual fix and reapply
+
+---
+
+## 19. 🚧 Handling Terraform Resource Lifecycle
+
+**Scenario:**  
+You want to update a resource without destroying and recreating it, but Terraform plans to destroy it.
+
+**Questions:**  
+- How can you prevent unwanted destruction?  
+- How do you use `lifecycle` block effectively?  
+- What’s the difference between `create_before_destroy` and `prevent_destroy`?
+
+**Expected Answer:**  
+- Use `lifecycle { prevent_destroy = true }`  
+- Use `ignore_changes` for fields managed outside Terraform  
+- `create_before_destroy` ensures order for zero downtime; `prevent_destroy` blocks deletion
+
+---
+
+## 20. ⏱️ Scheduled Resource Management
+
+**Scenario:**  
+You want to automatically shut down non-production EC2 instances every evening and start them every morning.
+
+**Questions:**  
+- Can you manage this behavior using Terraform alone?  
+- What alternatives exist within IaC/Cloud-native tools?  
+- How do you avoid conflict with Terraform state?
+
+**Expected Answer:**  
+- Terraform is declarative → not ideal for time-based actions  
+- Use AWS EventBridge + Lambda or SSM Automation for scheduling  
+- Exclude these changes from Terraform-managed resources using `ignore_changes`
+
+---
+
+**🧠 Bonus Tip:**  
+To really excel, know how to:  
+- Build reusable modules  
+- Handle large state and remote backends  
+- Work with multiple cloud providers  
+- Enforce policy-as-code with Sentinel/OPA  
+- Manage secrets and sensitive variables securely
+
+
