@@ -21,6 +21,6 @@ A structured, version-controlled, and professional DevOps prep space.
 - [[14 - Terraform ]]
 - [[15 - Docker]]
 - [[16 - ECS]]
-- [[17 - Behavioral + Leadership Principles]]
+- [[17 - k8s]]
 - [[18 - apachetomcat & nginx and apache]]
 
